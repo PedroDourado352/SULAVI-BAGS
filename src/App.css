@@ -1,8 +1,9 @@
-html, body {
+
+html, body, #root {
   height: 100%;
 }
 
-body {
+body, #root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -252,6 +253,8 @@ main {
   background: var(--color-primary);
   color: #fff;
   flex-shrink: 0;
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .footer-modern .text-muted,
