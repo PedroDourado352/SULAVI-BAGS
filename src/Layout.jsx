@@ -165,7 +165,7 @@ export function Footer() {
             <ul>
               <li><a href="#">Atendimento</a></li>
               <li><a href="#">Trocas e Devoluções</a></li>
-              <li><a href="#"></a>Codigo de defesa do consumidor</li>
+              <li><a href="#">Codigo de defesa do consumidor</a></li>
               <li><a href="#">Política de Privacidade</a></li>
             </ul>
           </div>

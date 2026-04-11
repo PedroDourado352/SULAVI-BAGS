@@ -1,10 +1,14 @@
 import React from "react";
 
+import LancamentosSection from "./LancamentosSection";
+
 function Home() {
   return (
-    <div className="container page-shell py-5">
-      <h1>Bem-vindo à Sulavi!</h1>
-      <p>Esta é a página inicial do seu novo site em React.</p>
+    <div>
+      <h1>Bem-vindo à Sulavi Bags!</h1>
+      <p>Conheça nossos produtos e novidades.</p>
+      <LancamentosSection />
+      <CarouselProdutos />
     </div>
   );
 }
