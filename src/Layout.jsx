@@ -1,11 +1,32 @@
 import React, { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import "./App.css";
+import "./styles/App.css";
 
 export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchBoxRef = useRef(null);
   const location = useLocation();
+
+  // Carrossel de mensagens
+  const messages = [
+    "ARTIGOS QUE INSPIRAM NOSSO DIA A DIA",
+    "FRETE GRÁTIS NAS COMPRAS ACIMA DE R$199",
+    "10% OFF NA PRIMEIRA COMPRA",
+    "NOVIDADES TODA SEMANA!"
+  ];
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [slide, setSlide] = useState(false);
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setSlide(true);
+      setTimeout(() => {
+        setCarouselIndex((prev) => (prev + 1) % messages.length);
+        setSlide(false);
+      }, 400); // tempo da animação
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [messages.length]);
 
   const handleSearchToggle = () => {
     setSearchOpen((open) => {
@@ -22,13 +43,37 @@ export function Navbar() {
 
   return (
     <>
-      <div className="top-bar">
-        ARTIGOS QUE INSPIRAM NOSSO DIA A DIA
+      <div
+        className="top-bar"
+        style={{
+          minHeight: 32,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 500,
+          overflow: 'hidden',
+          position: 'relative',
+        }}
+      >
+        <span
+          style={{
+            display: 'inline-block',
+            whiteSpace: 'nowrap',
+            position: 'absolute',
+            left: slide ? '100%' : '50%',
+            transform: slide ? 'translateX(-50%)' : 'translateX(-50%)',
+            opacity: slide ? 0 : 1,
+            transition: 'left 0.4s cubic-bezier(.4,0,.2,1), opacity 0.4s',
+          }}
+          key={carouselIndex}
+        >
+          {messages[carouselIndex]}
+        </span>
       </div>
       <nav className="navbar navbar-expand-lg px-4 py-3 sticky-top">
         <div className="container-fluid page-shell">
           <Link className="navbar-brand" to="/">
-            <img src="/assets/sulavi-logo.png" alt="Sulavi" style={{ height: 64, maxHeight: "none", marginTop: -12, marginBottom: -12 }} />
+           
           </Link>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menu">
             <span className="navbar-toggler-icon"></span>
@@ -112,18 +157,16 @@ export function Footer() {
             <h6 className="fw-bold mb-3">Institucional</h6>
             <ul>
               <li><a href="#">Quem Somos</a></li>
-              <li><a href="#">Nossas Lojas</a></li>
-              <li><a href="#">Trabalhe Conosco</a></li>
             </ul>
           </div>
 
           <div className="col-6 col-lg-3">
             <h6 className="fw-bold mb-3">Ajuda</h6>
             <ul>
-              <li><a href="#">Central de Atendimento</a></li>
+              <li><a href="#">Atendimento</a></li>
               <li><a href="#">Trocas e Devoluções</a></li>
-              <li><a href="#">Privacidade</a></li>
-              <li><a href="#">Termos de Uso</a></li>
+              <li><a href="#"></a>Codigo de defesa do consumidor</li>
+              <li><a href="#">Política de Privacidade</a></li>
             </ul>
           </div>
 

@@ -1,9 +1,18 @@
+import QuemSomos from './QuemSomos';
 
 
-import './App.css';
+
+import './styles/App.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-
 import Cadastro from './Cadastro';
+import { Navbar, Footer } from './Layout';
+import Home from './Home';
+import Colecoes from './Colecoes';
+import Bags from './Bags';
+import Produtos from './Produtos';
+import MaisVendidos from './MaisVendidos';
+import Outlet from './Outlet';
+import Login from './Login';
 
 
 function App() {
@@ -20,6 +29,7 @@ function App() {
           <Route path="/outlet" element={<Outlet />} />
           <Route path="/login" element={<Login />} />
           <Route path="/cadastro" element={<Cadastro />} />
+          <Route path="/quem-somos" element={<QuemSomos />} />
         </Routes>
       </main>
       <Footer />
