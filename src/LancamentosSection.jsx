@@ -37,10 +37,6 @@ export default function LancamentosSection() {
 
   return (
     <section className="lancamentos-section">
-      <div className="lancamentos-header">
-        <h2>LANÇAMENTO</h2>
-        <a href="#" className="ver-tudo">Ver tudo</a>
-      </div>
       <div className="lancamentos-carousel">
         <button className="carousel-btn" onClick={prev} disabled={start === 0}>&lt;</button>
         <div className="lancamentos-list">
@@ -48,7 +44,7 @@ export default function LancamentosSection() {
             <div className="produto-card" key={p.nome}>
               <div className="produto-img-wrap">
                 <img src={p.imagem} alt={p.nome} className="produto-img" />
-                <button className="fav-btn" aria-label="Favoritar">♡</button>
+                
               </div>
               <div className="produto-info">
                 <div className="produto-nome">{p.nome}</div>

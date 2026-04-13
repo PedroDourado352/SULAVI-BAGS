@@ -1,0 +1,123 @@
+.hero-section {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.82) blur(0.5px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.55) 60%, rgba(255,255,255,0.15) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  color: #222;
+  padding: 3.5rem 1.5rem 2.5rem 1.5rem;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: #b89fc9;
+  font-weight: 600;
+  border-bottom: 2px solid #b89fc9;
+  padding-bottom: 0.2rem;
+}
+
+.hero-content h1 {
+  font-family: 'Lora', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 1.1rem;
+}
+
+.hero-italic {
+  font-style: italic;
+  color: #b89fc9;
+  font-weight: 500;
+}
+
+.hero-content p {
+  font-size: 1.15rem;
+  color: #444;
+  margin-bottom: 2.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.1rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero-btn {
+  font-family: 'Lora', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.85rem 2.1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border 0.18s;
+}
+
+.hero-btn-primary {
+  background: #222;
+  color: #fff;
+}
+
+.hero-btn-outline {
+  background: transparent;
+  color: #222;
+  border: 2px solid #222;
+}
+
+.hero-btn-outline:hover {
+  background: #f5f5f5;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #222;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.98rem;
+  color: #7a6a8c;
+  margin-top: 0.1rem;
+}

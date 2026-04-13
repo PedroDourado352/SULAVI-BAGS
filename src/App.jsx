@@ -5,7 +5,8 @@ import QuemSomos from './QuemSomos';
 import './styles/App.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Cadastro from './Cadastro';
-import { Navbar, Footer } from './Layout';
+import { Navbar } from './Components/Navbar';
+import { Footer } from './Components/Footer';
 import Home from './Home';
 import Colecoes from './Colecoes';
 import Bags from './Bags';
@@ -22,6 +23,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/colecoes" element={<Colecoes />} />
           <Route path="/bags" element={<Bags />} />
           <Route path="/produtos" element={<Produtos />} />
