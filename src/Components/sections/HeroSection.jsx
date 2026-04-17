@@ -1,6 +1,6 @@
 import React from "react";
-import "./styles/HeroSection.css";
-import heroImage from "./assets/hero-bolsas.jpg";
+import "../../styles/HeroSection.css";
+import heroImage from "../../assets/hero-bolsas.jpg";
 
 export default function HeroSection() {
   return (

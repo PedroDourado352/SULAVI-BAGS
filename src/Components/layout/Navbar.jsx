@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import "../styles/App.css";
+import "../../styles/App.css";
 
 export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);

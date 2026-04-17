@@ -1,5 +1,5 @@
 import React from "react";
-import bolsaClassica from "./assets/produtos/bolsa-classica.jpg";
+import bolsaClassica from "../assets/produtos/bolsa-classica.jpg";
 
 const featuredProducts = [
   {

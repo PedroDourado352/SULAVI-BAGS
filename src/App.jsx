@@ -1,19 +1,16 @@
-import QuemSomos from './QuemSomos';
-
-
-
 import './styles/App.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Cadastro from './Cadastro';
-import { Navbar } from './Components/Navbar';
-import { Footer } from './Components/Footer';
-import Home from './Home';
-import Colecoes from './Colecoes';
-import Bags from './Bags';
-import Produtos from './Produtos';
-import MaisVendidos from './MaisVendidos';
-import Outlet from './Outlet';
-import Login from './Login';
+import { Footer } from './components/layout/Footer';
+import { Navbar } from './components/layout/Navbar';
+import Bags from './pages/Bags';
+import Cadastro from './pages/Cadastro';
+import Colecoes from './pages/Colecoes';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import MaisVendidos from './pages/MaisVendidos';
+import Outlet from './pages/Outlet';
+import Produtos from './pages/Produtos';
+import QuemSomos from './pages/QuemSomos';
 
 
 function App() {
