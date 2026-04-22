@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "../../styles/App.css";
+import logo from "../../assets/hero-bolsas.jpg";
 
 export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -72,8 +73,12 @@ export function Navbar() {
       </div>
       <nav className="navbar navbar-expand-lg px-4 py-3 sticky-top">
         <div className="container-fluid page-shell">
-          <Link className="navbar-brand" to="/">
-           
+          <Link className="navbar-brand d-flex align-items-center" to="/">
+            <img
+              src={logo}
+              alt="Sulavi Bags Logo"
+              style={{ height: 40, width: "auto", objectFit: "contain" }}
+            />
           </Link>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menu">
             <span className="navbar-toggler-icon"></span>
@@ -83,9 +88,9 @@ export function Navbar() {
             <ul className="navbar-nav mx-auto">
               <li className="nav-item"><Link className="nav-link" to="/colecoes">Coleções</Link></li>
               <li className="nav-item"><Link className="nav-link" to="/bags">Bags</Link></li>
-              <li className="nav-item"><Link className="nav-link" to="/produtos">Produtos</Link></li>
+              <li className="nav-item"><Link className="nav-link" to="/carteiras">Carteiras</Link></li>
+              <li className="nav-item"><Link className="nav-link" to="/acessorios">Acessórios</Link></li>
               <li className="nav-item"><Link className="nav-link" to="/mais-vendidos">Mais Vendidos</Link></li>
-              <li className="nav-item"><Link className="nav-link" to="/outlet">Outlet</Link></li>
             </ul>
 
             <div className="d-flex align-items-center gap-2">

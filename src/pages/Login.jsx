@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-export default function Login() {  /* */
+export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -23,85 +24,79 @@ export default function Login() {  /* */
   };
 
   return (
-    <div className="d-flex align-items-center justify-content-center" style={{ minHeight: "70vh" }}>
-      <form
-        className="p-4 rounded shadow"
-        style={{
-          minWidth: 320,
-          maxWidth: 380,
-          width: "100%",
-          background: "#fff",
-          border: "1px solid #eee",
-        }}
-        onSubmit={handleSubmit}
-        autoComplete="off"
-      >
-        <div className="text-center mb-4">
-          <img src="/assets/sulavi-logo.png" alt="Sulavi" style={{ height: 54, marginBottom: 12 }} />
-          <h2 className="fw-bold mb-1" style={{ color: "var(--color-primary)" }}>Entrar</h2>
-          <div className="text-muted" style={{ fontSize: "0.98rem" }}>Bem-vindo de volta!</div>
-        </div>
-
-        <div className="mb-3">
-          <label htmlFor="email" className="form-label fw-semibold">E-mail</label>
-          <input
-            type="email"
-            className="form-control"
-            id="email"
-            placeholder="Digite seu e-mail"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            required
-            autoFocus
-          />
-        </div>
-
-        <div className="mb-2">
-          <label htmlFor="password" className="form-label fw-semibold">Senha</label>
-          <div className="input-group">
-            <input
-              type={showPassword ? "text" : "password"}
-              className="form-control"
-              id="password"
-              placeholder="Digite sua senha"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-              minLength={6}
-            />
-            <button
-              type="button"
-              className="btn btn-outline-secondary"
-              tabIndex={-1}
-              onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-            >
-              <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
-            </button>
+    <section className="login-page">
+      <div className="login-page__top"></div>
+      <div className="login-page__content page-shell">
+        <div className="login-card-wrap">
+          <div className="login-card__signup-callout">
+            <span>Não possui uma conta?</span>{" "}
+            <Link to="/cadastro">Cadastre-se</Link>
           </div>
+
+          <form className="login-card" onSubmit={handleSubmit} autoComplete="off">
+            <div className="login-card__header">
+              <span className="login-card__eyebrow">Sulavi Bags</span>
+              <h1>Identifique-se</h1>
+              <p>ou acesse com o login social</p>
+              <button type="button" className="login-social-button" aria-label="Entrar com Google">
+                <i className="bi bi-google"></i>
+              </button>
+            </div>
+
+            <div className="login-card__body">
+              <div className="login-field">
+                <label htmlFor="email">E-mail</label>
+                <input
+                  type="email"
+                  className="form-control"
+                  id="email"
+                  placeholder="E-mail"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoFocus
+                />
+              </div>
+
+              <div className="login-field">
+                <label htmlFor="password">Senha</label>
+                <div className="login-password-group">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    className="form-control"
+                    id="password"
+                    placeholder="Informe a sua senha"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    minLength={6}
+                  />
+                  <button
+                    type="button"
+                    className="login-password-toggle"
+                    tabIndex={-1}
+                    onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                  >
+                    <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                  </button>
+                </div>
+              </div>
+
+              <div className="login-card__actions">
+                <a href="#">Esqueceu Sua Senha?</a>
+              </div>
+
+              {error && <div className="alert alert-danger py-2 mb-3">{error}</div>}
+
+              <button type="submit" className="login-submit-button" disabled={loading}>
+                <span>{loading ? "Entrando..." : "Entrar"}</span>
+                <i className="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </form>
         </div>
-
-        <div className="d-flex justify-content-between align-items-center mb-3">
-          <a href="#" className="small" style={{ color: "var(--color-quinary)" }}>Esqueceu a senha?</a>
-        </div>
-
-        {error && <div className="alert alert-danger py-2 mb-3">{error}</div>}
-
-        <button
-          type="submit"
-          className="btn btn-sulavi-primary w-100 fw-bold"
-          style={{ fontSize: "1.1rem", padding: "0.7rem 0" }}
-          disabled={loading}
-        >
-          {loading ? <span className="spinner-border spinner-border-sm me-2" role="status" /> : null}
-          Entrar
-        </button>
-
-        <div className="text-center mt-4">
-          <span className="text-muted">Não tem uma conta?</span>{" "}
-          <a href="#" style={{ color: "var(--color-quinary)", fontWeight: 600 }}>Cadastre-se</a>
-        </div>
-      </form>
-    </div>
+      </div>
+    </section>
   );
 }

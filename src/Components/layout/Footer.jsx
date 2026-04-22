@@ -6,7 +6,7 @@ export function Footer() {
       <div className="container page-shell py-5">
         <div className="row g-4">
           <div className="col-lg-4">
-            <h5 className="fw-bold mb-3">Receba novidades exclusivas</h5>
+            <h5 className="fw-bold mb-3">Fique por dentro das novidades exclusivas</h5>
             <p className="text-muted mb-0">
               Lançamentos, ofertas e conteúdos especiais direto no seu e-mail.
             </p>
