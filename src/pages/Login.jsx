@@ -93,6 +93,11 @@ export default function Login() {
                 <span>{loading ? "Entrando..." : "Entrar"}</span>
                 <i className="bi bi-arrow-right"></i>
               </button>
+
+              <div className="login-card__register">
+                <span>Ainda nao tem cadastro?</span>{" "}
+                <Link to="/cadastro">Registre-se</Link>
+              </div>
             </div>
           </form>
         </div>
