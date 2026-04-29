@@ -1,19 +1,23 @@
-import React, { useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import "../../styles/App.css";
-import logo from "../../assets/sulavi-logo.png";
+import React, { useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import '../../styles/App.css';
+import logo from '../../assets/sulavi-logo.png';
+import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 
 export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const searchBoxRef = useRef(null);
-  const location = useLocation();
+  const { totalItems, setCartOpen } = useCart();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
-  // Carrossel de mensagens
   const messages = [
-    "ARTIGOS QUE INSPIRAM NOSSO DIA A DIA",
-    "FRETE GRÁTIS NAS COMPRAS ACIMA DE R$199",
-    "10% OFF NA PRIMEIRA COMPRA",
-    "NOVIDADES TODA SEMANA!"
+    'ARTIGOS QUE INSPIRAM NOSSO DIA A DIA',
+    'FRETE GRÁTIS NAS COMPRAS ACIMA DE R$199',
+    '10% OFF NA PRIMEIRA COMPRA',
+    'NOVIDADES TODA SEMANA!'
   ];
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [slide, setSlide] = useState(false);
@@ -22,15 +26,15 @@ export function Navbar() {
     const interval = setInterval(() => {
       setSlide(true);
       setTimeout(() => {
-        setCarouselIndex((prev) => (prev + 1) % messages.length);
+        setCarouselIndex(prev => (prev + 1) % messages.length);
         setSlide(false);
-      }, 400); // tempo da animação
+      }, 400);
     }, 3000);
     return () => clearInterval(interval);
   }, [messages.length]);
 
   const handleSearchToggle = () => {
-    setSearchOpen((open) => {
+    setSearchOpen(open => {
       if (!open && searchBoxRef.current) {
         setTimeout(() => searchBoxRef.current.focus(), 0);
       }
@@ -38,25 +42,30 @@ export function Navbar() {
     });
   };
 
+  const handleSearchKeyDown = (e) => {
+    if (e.key === 'Enter' && searchQuery.trim()) {
+      setSearchOpen(false);
+      navigate(`/produtos?q=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchQuery('');
+    }
+    if (e.key === 'Escape') {
+      setSearchOpen(false);
+      setSearchQuery('');
+    }
+  };
+
   const handleSearchBlur = () => {
-    setSearchOpen(false);
+    setTimeout(() => setSearchOpen(false), 150);
   };
 
   return (
     <>
       <div
         className="top-bar"
-        style={{
-          minHeight: 32,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontWeight: 500,
-          overflow: 'hidden',
-          position: 'relative',
-        }}
+        style={{ minHeight: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 500, overflow: 'hidden', position: 'relative' }}
       >
         <span
+          key={carouselIndex}
           style={{
             display: 'inline-block',
             whiteSpace: 'nowrap',
@@ -66,19 +75,15 @@ export function Navbar() {
             opacity: slide ? 0 : 1,
             transition: 'left 0.4s cubic-bezier(.4,0,.2,1), opacity 0.4s',
           }}
-          key={carouselIndex}
         >
           {messages[carouselIndex]}
         </span>
       </div>
+
       <nav className="navbar navbar-expand-lg px-4 py-3 sticky-top">
         <div className="container-fluid page-shell">
           <Link className="navbar-brand d-flex align-items-center" to="/">
-            <img
-              src={logo}
-              alt="Sulavi Bags Logo"
-              style={{ height: 40, width: "auto", objectFit: "contain" }}
-            />
+            <img src={logo} alt="Sulavi Bags Logo" style={{ height: 40, width: 'auto', objectFit: 'contain' }} />
           </Link>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menu">
             <span className="navbar-toggler-icon"></span>
@@ -96,30 +101,43 @@ export function Navbar() {
             <div className="d-flex align-items-center gap-2">
               <div className="search-container me-1 position-relative">
                 <button id="search-toggle" className="btn p-0 icon-button" type="button" aria-label="Abrir busca" onClick={handleSearchToggle}>
-                  <i className="bi bi-search" style={{ fontSize: "1.15rem" }}></i>
+                  <i className="bi bi-search" style={{ fontSize: '1.15rem' }}></i>
                 </button>
                 <input
                   id="search-box"
                   type="text"
                   className="search-box form-control"
-                  placeholder="Procurar no site..."
+                  placeholder="Buscar produtos..."
                   autoComplete="off"
                   ref={searchBoxRef}
-                  style={{ display: searchOpen ? "block" : "none" }}
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearchKeyDown}
                   onBlur={handleSearchBlur}
+                  style={{ display: searchOpen ? 'block' : 'none' }}
                 />
               </div>
 
               <div className="icons d-flex align-items-center">
-                <Link className="icon-button" to="/login" aria-label="Conta">
-                  <i className="bi bi-person" style={{ fontSize: "1.15rem" }}></i>
-                </Link>
-                <button className="icon-button" type="button" aria-label="Favoritos">
-                  <i className="bi bi-heart" style={{ fontSize: "1.15rem" }}></i>
-                </button>
-                <button className="icon-button position-relative" type="button" aria-label="Carrinho">
-                  <i className="bi bi-bag" style={{ fontSize: "1.15rem" }}></i>
-                  <span className="badge-cart position-absolute top-0 start-100 translate-middle"></span>
+                {user ? (
+                  <div className="navbar-user-menu">
+                    <Link className="icon-button" to="/" aria-label="Conta" title={`Olá, ${user.nome}`}>
+                      <i className="bi bi-person-check" style={{ fontSize: '1.15rem' }}></i>
+                    </Link>
+                    <button className="icon-button" type="button" aria-label="Sair" title="Sair" onClick={logout}>
+                      <i className="bi bi-box-arrow-right" style={{ fontSize: '1.15rem' }}></i>
+                    </button>
+                  </div>
+                ) : (
+                  <Link className="icon-button" to="/login" aria-label="Entrar">
+                    <i className="bi bi-person" style={{ fontSize: '1.15rem' }}></i>
+                  </Link>
+                )}
+                <button className="icon-button position-relative" type="button" aria-label="Carrinho" onClick={() => setCartOpen(true)}>
+                  <i className="bi bi-bag" style={{ fontSize: '1.15rem' }}></i>
+                  {totalItems > 0 && (
+                    <span className="badge-cart-count">{totalItems > 9 ? '9+' : totalItems}</span>
+                  )}
                 </button>
               </div>
             </div>

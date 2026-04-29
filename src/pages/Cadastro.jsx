@@ -1,34 +1,33 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function Cadastro() {
-  const [nome, setNome] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [nome, setNome] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const { register } = useAuth();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
+    setError('');
     if (password !== confirmPassword) {
-      setError("As senhas não coincidem.");
+      setError('As senhas não coincidem.');
       return;
     }
     setLoading(true);
-    // Simulação de cadastro
-    setTimeout(() => {
-      setLoading(false);
-      setSuccess("Cadastro realizado com sucesso!");
-      setNome("");
-      setEmail("");
-      setPassword("");
-      setConfirmPassword("");
-    }, 1200);
+    const result = await register(nome, email, password);
+    setLoading(false);
+    if (result.ok) {
+      navigate('/');
+    } else {
+      setError(result.error || 'Erro ao criar conta.');
+    }
   };
 
   return (
@@ -37,7 +36,7 @@ export default function Cadastro() {
       <div className="login-page__content page-shell">
         <div className="login-card-wrap">
           <div className="login-card__signup-callout">
-            <span>Ja possui uma conta?</span>{" "}
+            <span>Já possui uma conta?</span>{' '}
             <Link to="/login">Entrar</Link>
           </div>
 
@@ -45,7 +44,7 @@ export default function Cadastro() {
             <div className="login-card__header">
               <span className="login-card__eyebrow">Sulavi Bags</span>
               <h1>Cadastre-se</h1>
-              <p>crie sua conta para aproveitar todos os beneficios</p>
+              <p>Crie sua conta e aproveite todos os benefícios</p>
               <button type="button" className="login-social-button" aria-label="Cadastrar com Google">
                 <i className="bi bi-google"></i>
               </button>
@@ -83,10 +82,10 @@ export default function Cadastro() {
                 <label htmlFor="password">Senha</label>
                 <div className="login-password-group">
                   <input
-                    type={showPassword ? "text" : "password"}
+                    type={showPassword ? 'text' : 'password'}
                     className="form-control"
                     id="password"
-                    placeholder="Crie uma senha"
+                    placeholder="Crie uma senha (mín. 6 caracteres)"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -96,10 +95,10 @@ export default function Cadastro() {
                     type="button"
                     className="login-password-toggle"
                     tabIndex={-1}
-                    onClick={() => setShowPassword((value) => !value)}
-                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                    onClick={() => setShowPassword(v => !v)}
+                    aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                   >
-                    <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                    <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
                   </button>
                 </div>
               </div>
@@ -107,7 +106,7 @@ export default function Cadastro() {
               <div className="login-field">
                 <label htmlFor="confirmPassword">Confirmar senha</label>
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type={showPassword ? 'text' : 'password'}
                   className="form-control"
                   id="confirmPassword"
                   placeholder="Repita sua senha"
@@ -119,15 +118,14 @@ export default function Cadastro() {
               </div>
 
               {error && <div className="alert alert-danger py-2 mb-3">{error}</div>}
-              {success && <div className="alert alert-success py-2 mb-3">{success}</div>}
 
               <button type="submit" className="login-submit-button" disabled={loading}>
-                <span>{loading ? "Cadastrando..." : "Cadastrar"}</span>
+                <span>{loading ? 'Cadastrando...' : 'Cadastrar'}</span>
                 <i className="bi bi-arrow-right"></i>
               </button>
 
               <div className="login-card__register">
-                <span>Ja tem cadastro?</span>{" "}
+                <span>Já tem cadastro?</span>{' '}
                 <Link to="/login">Entrar</Link>
               </div>
             </div>

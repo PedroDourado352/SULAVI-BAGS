@@ -1,26 +1,27 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
+    setError('');
     setLoading(true);
-    // Simulação de autenticação
-    setTimeout(() => {
-      setLoading(false);
-      if (email === "user@email.com" && password === "123456") {
-        alert("Login realizado com sucesso!");
-      } else {
-        setError("E-mail ou senha inválidos.");
-      }
-    }, 1200);
+    const result = await login(email, password);
+    setLoading(false);
+    if (result.ok) {
+      navigate('/');
+    } else {
+      setError(result.error || 'Erro ao fazer login.');
+    }
   };
 
   return (
@@ -29,7 +30,7 @@ export default function Login() {
       <div className="login-page__content page-shell">
         <div className="login-card-wrap">
           <div className="login-card__signup-callout">
-            <span>Não possui uma conta?</span>{" "}
+            <span>Não possui uma conta?</span>{' '}
             <Link to="/cadastro">Cadastre-se</Link>
           </div>
 
@@ -62,7 +63,7 @@ export default function Login() {
                 <label htmlFor="password">Senha</label>
                 <div className="login-password-group">
                   <input
-                    type={showPassword ? "text" : "password"}
+                    type={showPassword ? 'text' : 'password'}
                     className="form-control"
                     id="password"
                     placeholder="Informe a sua senha"
@@ -75,10 +76,10 @@ export default function Login() {
                     type="button"
                     className="login-password-toggle"
                     tabIndex={-1}
-                    onClick={() => setShowPassword((value) => !value)}
-                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                    onClick={() => setShowPassword(v => !v)}
+                    aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                   >
-                    <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                    <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
                   </button>
                 </div>
               </div>
@@ -90,12 +91,12 @@ export default function Login() {
               {error && <div className="alert alert-danger py-2 mb-3">{error}</div>}
 
               <button type="submit" className="login-submit-button" disabled={loading}>
-                <span>{loading ? "Entrando..." : "Entrar"}</span>
+                <span>{loading ? 'Entrando...' : 'Entrar'}</span>
                 <i className="bi bi-arrow-right"></i>
               </button>
 
               <div className="login-card__register">
-                <span>Ainda nao tem cadastro?</span>{" "}
+                <span>Ainda não tem cadastro?</span>{' '}
                 <Link to="/cadastro">Registre-se</Link>
               </div>
             </div>

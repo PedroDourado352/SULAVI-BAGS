@@ -1,48 +1,83 @@
-import React from "react";
-import bolsaClassica from "../assets/produtos/bolsa-classica.jpg";
-
-const featuredProducts = [
-  {
-    name: "Atelier Lumiere",
-    description: "Estrutura marcante em couro texturizado com acabamento dourado discreto.",
-    price: "R$ 1.890",
-    tag: "Edição curada"
-  },
-  {
-    name: "Noir Imperiale",
-    description: "Silhueta arquitetônica para transitar entre eventos, viagens e rotina refinada.",
-    price: "R$ 2.140",
-    tag: "Favorita das membros"
-  },
-  {
-    name: "Velvet Reserve",
-    description: "Interior amplo, toque macio e presença pensada para compor looks autorais.",
-    price: "R$ 2.360",
-    tag: "Lote limitado"
-  }
-];
+import { Link } from 'react-router-dom';
+import HeroSection from '../Components/sections/HeroSection';
+import LancamentosSection from '../Components/sections/LancamentosSection';
+import { destaques, fmt } from '../data/produtos';
+import { useCart } from '../context/CartContext';
 
 const brandValues = [
-  {
-    title: "Matérias nobres",
-    description: "Seleção de acabamentos, ferragens e texturas para uma presença silenciosamente luxuosa."
-  },
-  {
-    title: "Ritmo de atelier",
-    description: "Coleções pequenas, lançadas com intenção, para preservar raridade e consistência estética."
-  },
-  {
-    title: "Experiência reservada",
-    description: "Atendimento próximo, convites antecipados e acesso prioritário para quem faz parte do círculo Sulavi."
-  }
+  { icone: 'bi-gem', titulo: 'Matérias Nobres', descricao: 'Seleção de acabamentos, ferragens e texturas para uma presença silenciosamente luxuosa.' },
+  { icone: 'bi-stars', titulo: 'Ritmo de Atelier', descricao: 'Coleções pequenas, lançadas com intenção, para preservar raridade e consistência estética.' },
+  { icone: 'bi-heart', titulo: 'Experiência Reservada', descricao: 'Atendimento próximo e acesso prioritário para quem faz parte do círculo Sulavi.' },
 ];
 
 function Home() {
+  const { addItem } = useCart();
+
   return (
     <div>
-      <h1>Home Page</h1>
-    </div>
+      <HeroSection />
 
+      {/* Destaques */}
+      <section className="home-section page-shell">
+        <div className="home-section-header">
+          <div>
+            <span className="produtos-page-eyebrow">Coleção 2026</span>
+            <h2>Peças em Destaque</h2>
+          </div>
+          <Link to="/produtos" className="ver-tudo-link">Ver tudo <i className="bi bi-arrow-right"></i></Link>
+        </div>
+        <div className="produtos-grid produtos-grid-3">
+          {destaques.map(p => (
+            <div key={p.id} className="produto-card">
+              <div className="produto-img-wrap">
+                <div className="produto-img-placeholder" style={{ '--ph-color': p.cor }}>
+                  <i className="bi bi-bag"></i>
+                </div>
+                {p.tag && <span className="produto-tag">{p.tag}</span>}
+              </div>
+              <div className="produto-info">
+                <div className="produto-nome">{p.nome}</div>
+                <div className="produto-preco">{fmt(p.preco)}</div>
+                <div className="produto-parcela">ou 10x de {fmt(p.precoParcela)}</div>
+                <button className="produto-add-btn" onClick={() => addItem(p)}>
+                  <i className="bi bi-bag-plus"></i> Adicionar
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Lançamentos */}
+      <section className="home-section">
+        <div className="home-section-header page-shell">
+          <div>
+            <span className="produtos-page-eyebrow">Novidades</span>
+            <h2>Lançamentos</h2>
+          </div>
+        </div>
+        <LancamentosSection />
+      </section>
+
+      {/* Valores da Marca */}
+      <section className="home-section home-valores page-shell">
+        <div className="home-section-header">
+          <div>
+            <span className="produtos-page-eyebrow">Por que Sulavi</span>
+            <h2>Nossa Essência</h2>
+          </div>
+        </div>
+        <div className="valores-grid">
+          {brandValues.map(v => (
+            <div key={v.titulo} className="valor-card">
+              <i className={`bi ${v.icone} valor-icone`}></i>
+              <h3>{v.titulo}</h3>
+              <p>{v.descricao}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }
 
